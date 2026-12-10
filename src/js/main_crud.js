@@ -1,8 +1,3 @@
-function RandomInt (min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-const numero = RandomInt(1, 10000000)
-
 
 // Converte a imagem selecionada para o formato enviado junto aos dados do livro.
 function converterParaBase64(file) {
@@ -310,7 +305,6 @@ async function AdicionarLivro () {
             'Content-Type':'application/json'
         },
         body: JSON.stringify({
-            id: `L${numero}`,
             ownerId: usuarioId,
             title: document.getElementById('title').value,
             author: document.getElementById('author').value,
@@ -323,7 +317,7 @@ async function AdicionarLivro () {
 
     }
 
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books`, options)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books`, options)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
