@@ -389,7 +389,11 @@ function BuscarPorTitulo(titulo) {
         const livrosFiltrados = data.filter(livros => livros.title.toLowerCase().startsWith(titulo.toLowerCase()));
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
-            document.getElementById('resultado-container').innerText = ''
+            document.getElementById('resultado-container').innerHTML = `
+                <div class="page-button">
+                    <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnterior()">Anterior</button>
+                    <button class="ui violet button" ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximo()">Próximo</button>
+                </div>`;
             return false;
         } else {
             document.getElementById('erro').innerText = '';
@@ -453,7 +457,11 @@ function BuscarPorGenero(genero) {
         const livrosFiltrados = data.filter(livro => livro.genre.toLowerCase().startsWith(genero.toLowerCase()))
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
-            document.getElementById('resultado-container').innerText = ''
+            document.getElementById('resultado-container').innerHTML = `
+                <div class="page-button">
+                    <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnterior()">Anterior</button>
+                    <button class="ui violet button" ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximo()">Próximo</button>
+                </div>`;
             return false
 
         } else {
@@ -511,7 +519,11 @@ function BuscarPorAutor(autor) {
         const livrosFiltrados = data.filter(livro => livro.author.toLowerCase().startsWith(autor.toLowerCase()))
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
-            document.getElementById('resultado-container').innerText = ''
+            document.getElementById('resultado-container').innerHTML = `
+                <div class="page-button">
+                    <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnterior()">Anterior</button>
+                    <button class="ui violet button" ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximo()">Próximo</button>
+                </div>`;
             return false
 
         } else {
@@ -570,7 +582,11 @@ function BuscarPorAno(ano) {
         const livrosFiltrados = data.filter(livro => livro.year.toLowerCase().startsWith(ano.toLowerCase()))
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
-            document.getElementById('resultado-container').innerText = ''
+            document.getElementById('resultado-container').innerHTML = `
+                <div class="page-button">
+                    <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnterior()">Anterior</button>
+                    <button class="ui violet button" ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximo()">Próximo</button>
+                </div>`;
             return false
 
         } else {
