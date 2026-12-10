@@ -330,7 +330,11 @@ function FazerRequisicao() {
 
         if (livrosRastreados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Sem livros para exibir.</h3>`
-            document.getElementById('resultado-container').innerHTML = '';
+            document.getElementById('resultado-container').innerHTML = `
+                <div class="page-button">
+                    <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnterior()">Anterior</button>
+                    <button class="ui violet button" ${!temProximaPagina ? 'disabled' : ''} onclick="BotaoProximo()">Próximo</button>
+                </div>`;
             return;
         } else {
             document.getElementById('erro').innerText = '';
