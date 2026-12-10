@@ -10,16 +10,16 @@ O projeto usa HTML, CSS e JavaScript no navegador, sem framework de aplicação 
 
 - **Acesso online:** Link disponível na descrição do repositório.
 - **Execução local:** abra `index.html`, localizado na raiz, em um navegador moderno.
-- **Conectividade:** mesmo em execução local, é necessário acesso à internet para obter Semantic UI, jQuery, os ícones e os dados da API Mimicry.
+- **Conectividade:** mesmo em execução local, é necessário acesso à internet para obter Semantic UI, jQuery, os ícones e os dados da API MockAPI.
 
 ## 3. Persistência e API
 
-Para a persistência escolhi a API do Mimicry com o objetivo de ser algo mais didático e simples, já que o Mimicry entrega pronta a capacidade de criar um projeto CRUD simples. Este projeto foi feito de forma didática para simular uma necessidade real: um CRUD com interface web.
+Para a persistência, o projeto usa a API MockAPI como backend didático para simular as operações CRUD de uma biblioteca.
 
 Os scripts usam a base:
 
 ```text
-https://mimicry.rest/m/bibliotecaapi-aa7c3c6b
+https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca
 ```
 
 As operações principais seguem estes caminhos:
@@ -36,7 +36,7 @@ As operações principais seguem estes caminhos:
 | Criar conta | `POST /users` |
 | Alterar senha | `PATCH /users/{usuarioId}` |
 
-As respostas de listagem de usuários e livros são tratadas como objetos que contêm arrays em `data`. A listagem de livros também utiliza `meta.total` para determinar se existe uma próxima página. Os registros de livro incluem campos como `id`, `ownerId`, `title`, `author`, `genre`, `year`, `image` e `description`; a conta contém identificador, nome, email e campos de senha usados pela aplicação.
+As listas de usuários e livros são retornadas como arrays diretos; os registros individuais são objetos. A paginação envia `limit` e `page`, e a interface habilita a próxima página quando a resposta contém uma página completa. Os registros de livro incluem campos como `id`, `userId`, `ownerId`, `title`, `author`, `genre`, `year`, `image` e `description`; a conta contém identificador, nome, email, senha e uma lista `books`.
 
 O identificador da conta autenticada é mantido em `sessionStorage` na chave `usuarioLogado`. A escolha de `sessionStorage` mantém esse identificador durante a sessão da aba; o tema escolhido é salvo em `localStorage`, na chave `tema`.
 
@@ -209,14 +209,14 @@ As páginas incluem recursos externos:
 - jQuery 3.7.1;
 - Semantic UI 2.5.0 e seus estilos;
 - folhas de ícones Flaticon;
-- API Mimicry para dados.
+- API MockAPI para dados.
 
 Uma conexão disponível é necessária para esses recursos. Se um CDN estiver indisponível, componentes visuais ou ícones podem não carregar mesmo que os arquivos HTML, CSS e JavaScript estejam locais.
 
 ## 9. Notas de comportamento e limites conhecidos
 
 - A busca filtra os resultados da página já recebida da API; para pesquisar todo o acervo, seria necessário implementar busca no servidor ou percorrer as páginas.
-- A paginação depende dos parâmetros `page` e `limit` e de `meta.total` fornecidos pela API.
+- A paginação depende dos parâmetros `page` e `limit`; a interface usa o tamanho da página retornada para habilitar o próximo resultado.
 - A sessão é representada por uma chave no armazenamento do navegador. A validação de sessão no cliente é útil para controlar a navegação didática, mas não constitui uma barreira de segurança do servidor.
 - A conversão de imagem em Base64 facilita o envio no exemplo, mas imagens grandes aumentam o tamanho do corpo da requisição.
 - Operações dependem da disponibilidade da API e da estrutura de resposta esperada pelos scripts.
@@ -227,5 +227,5 @@ Uma conexão disponível é necessária para esses recursos. Se um CDN estiver i
 2. Mantenha os caminhos relativos coerentes com a localização da página.
 3. Para alterar o CRUD de livros, revise `main_crud.js` junto do HTML e do arquivo de busca da respectiva tela.
 4. Para alterar a aparência compartilhada, comece por `style.css`; para uma tela específica, use a folha correspondente.
-5. Ao mudar parâmetros ou formato da API, atualize os scripts que interpretam `data` e `meta.total`.
+5. Ao mudar parâmetros ou formato da API, atualize os scripts que interpretam as respostas e a paginação.
 6. Teste em desktop e em larguras menores que 1000 px, 960 px, 726 px e 450 px, além de verificar ambos os temas.

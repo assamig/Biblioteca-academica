@@ -83,10 +83,10 @@ function BuscarPorTituloDel(titulo) {
         window.location.replace('../../index.html');
         return;
     }
-    return fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
+    return fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
     .then(response => response.json())
     .then(data => {
-        const livrosFiltrados = data.data.filter(livros => livros.title.toLowerCase().startsWith(titulo.toLowerCase()));
+        const livrosFiltrados = data.filter(livros => livros.title.toLowerCase().startsWith(titulo.toLowerCase()));
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
             document.getElementById('resultado-container').innerText = ''
@@ -116,7 +116,7 @@ function BuscarPorTituloDel(titulo) {
             
             <div class="page-button">
                 <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorDel()">Anterior</button>
-                <button class="ui violet button"  ${page * limit >= data.meta.total ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
+                <button class="ui violet button"  ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
             </div>`
             return true;
         
@@ -147,10 +147,10 @@ function BuscarPorGeneroDel(genero) {
         window.location.replace('../../index.html');
         return;
     }
-    return fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
+    return fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
     .then(response => response.json())
     .then(data => {
-        const livrosFiltrados = data.data.filter(livro => livro.genre.toLowerCase().startsWith(genero.toLowerCase()))
+        const livrosFiltrados = data.filter(livro => livro.genre.toLowerCase().startsWith(genero.toLowerCase()))
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
             document.getElementById('resultado-container').innerText = ''
@@ -182,7 +182,7 @@ function BuscarPorGeneroDel(genero) {
             
             <div class="page-button">
                 <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorDel()">Anterior</button>
-                <button class="ui violet button"  ${page * limit >= data.meta.total ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
+                <button class="ui violet button"  ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
             </div>`
             return true;
         }})
@@ -203,11 +203,11 @@ function BuscarPorAutorDel(autor) {
         window.location.replace('../../index.html');
         return;
     }
-    return fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
+    return fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
     .then(response => response.json())
     .then(data => {
 
-        const livrosFiltrados = data.data.filter(livro => livro.author.toLowerCase().startsWith(autor.toLowerCase()))
+        const livrosFiltrados = data.filter(livro => livro.author.toLowerCase().startsWith(autor.toLowerCase()))
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
             document.getElementById('resultado-container').innerText = ''
@@ -239,7 +239,7 @@ function BuscarPorAutorDel(autor) {
             
             <div class="page-button">
                 <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorDel()">Anterior</button>
-                <button class="ui violet button"  ${page * limit >= data.meta.total ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
+                <button class="ui violet button"  ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
             </div>`
             return true;
         }})
@@ -261,11 +261,11 @@ function BuscarPorAnoDel(ano) {
         window.location.replace('../../index.html');
         return;
     }
-    return fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
+    return fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
     .then(response => response.json())
     .then(data => {
 
-        const livrosFiltrados = data.data.filter(livro => livro.year.toLowerCase().startsWith(ano.toLowerCase()))
+        const livrosFiltrados = data.filter(livro => livro.year.toLowerCase().startsWith(ano.toLowerCase()))
         if (livrosFiltrados.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Livro não encontrado.</h3>`
             document.getElementById('resultado-container').innerText = ''
@@ -297,7 +297,7 @@ function BuscarPorAnoDel(ano) {
             
             <div class="page-button">
                 <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorDel()">Anterior</button>
-                <button class="ui violet button"  ${page * limit >= data.meta.total ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
+                <button class="ui violet button"  ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
             </div>`
             return true;
         }})

@@ -56,7 +56,7 @@ function ModalErroLogin() {
 
 
 function DeletarUsuario(id) {
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${id}`, {
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${id}`, {
         'method': 'DELETE'
     })
     .then(data => {

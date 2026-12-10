@@ -20,20 +20,20 @@ function ModalInfoUser() {
     }
     const modalIDInfo = document.getElementById('modal-user-info');
     
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}`)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }
         return response.json()})
     .then(async data => {
-        const resposta = await fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`);
+        const resposta = await fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books`);
         if (!resposta.ok) {
-            throw new Error(`Erro HTTP: ${response.status}`);
+            throw new Error(`Erro HTTP: ${resposta.status}`);
         }
 
         const livros = await resposta.json()
-        const totalLivrosUser = livros.meta.total;
+        const totalLivrosUser = livros.length;
 
 
 

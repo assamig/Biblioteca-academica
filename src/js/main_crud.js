@@ -130,7 +130,7 @@ function PegarIdDel(id) {
     
     const checkbox = document.querySelector('input[type="checkbox"]');
 
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
@@ -188,7 +188,7 @@ function PegarIdAtualiza(id) {
     }
     const modalIDInfo = document.getElementById('modal-patch');
     
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
@@ -390,7 +390,7 @@ async function AtualizarLivro(id) {
 
     }
 
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`, options)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`, options)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
@@ -445,7 +445,7 @@ function DeletarLivro(id) {
         return;
     }
     
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`, {
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books/${encodeURIComponent(id)}`, {
         'method': 'DELETE'
     })
     .then(response => {
@@ -504,14 +504,14 @@ function FazerRequisicaoDel() {
         return;
     }
     
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }
         return response.json()})
     .then(data => {
-        if (data.data.length === 0) {
+        if (data.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Sem livros para exibir.</h3>`
         } else {
             document.getElementById('erro').innerText = '';
@@ -519,7 +519,7 @@ function FazerRequisicaoDel() {
             <div class="show-page">Exibindo livros de ${(page -1) * limit} até ${page * limit}</div>
 
             <div class="ui centered grid">
-                ${data.data.map(livro => 
+                ${data.map(livro =>
                     `<div class="four wide computer eight wide mobile column">
                         <div class="livro-card">
                             <div class="livro-info">
@@ -538,7 +538,7 @@ function FazerRequisicaoDel() {
             
             <div class="page-button">
                 <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorDel()">Anterior</button>
-                <button class="ui violet button"  ${page * limit >= data.meta.total ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
+                <button class="ui violet button"  ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximoDel()">Próximo</button>
             </div>`;
     }})
 
@@ -565,14 +565,14 @@ function FazerRequisicaoAtualiza() {
     }
     
 
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }
         return response.json()})
     .then(data => {
-        if (data.data.length === 0) {
+        if (data.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Sem livros para exibir.</h3>`
         } else {
             document.getElementById('erro').innerText = '';
@@ -580,7 +580,7 @@ function FazerRequisicaoAtualiza() {
             <div class="show-page">Exibindo livros de ${(page -1) * limit} até ${page * limit}</div>
 
             <div class="ui centered grid">
-                ${data.data.map(livro => 
+                ${data.map(livro =>
                     `<div class="four wide computer eight wide mobile column">
                         <div class="livro-card">
                             <div class="livro-info">
@@ -599,7 +599,7 @@ function FazerRequisicaoAtualiza() {
             
             <div class="page-button">
                 <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorPatch()">Anterior</button>
-                <button class="ui violet button"  ${page * limit >= data.meta.total ? 'disabled' : ''} onclick="BotaoProximoPatch()">Próximo</button>
+                <button class="ui violet button"  ${data.length < limit ? 'disabled' : ''} onclick="BotaoProximoPatch()">Próximo</button>
             </div>`;
     }})
 

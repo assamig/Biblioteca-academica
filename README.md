@@ -9,7 +9,7 @@ Aplicação web didática para gerenciar uma biblioteca pessoal de livros. O sis
 
 ## Persistência
 
-Para a persistência escolhi a API do Mimicry com o objetivo de ser algo mais didático e simples, já que o Mimicry entrega pronta a capacidade de criar um projeto CRUD simples. Este projeto foi feito de forma didática para simular uma necessidade real: um CRUD com interface web.
+Para a persistência, o projeto usa a API MockAPI como backend didático para simular as operações CRUD de uma biblioteca.
 
 ## Funcionalidades
 
