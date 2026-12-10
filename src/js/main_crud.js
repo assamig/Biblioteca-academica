@@ -513,6 +513,11 @@ function FazerRequisicaoDel() {
     .then(data => {
         if (data.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Sem livros para exibir.</h3>`
+            document.getElementById('resultado-container').innerHTML = `
+                <div class="page-button">
+                    <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorDel()">Anterior</button>
+                    <button class="ui violet button" disabled onclick="BotaoProximoDel()">Próximo</button>
+                </div>`;
         } else {
             document.getElementById('erro').innerText = '';
             document.getElementById('resultado-container').innerHTML = `
@@ -574,6 +579,11 @@ function FazerRequisicaoAtualiza() {
     .then(data => {
         if (data.length === 0) {
             document.getElementById('erro').innerHTML = `<h3>Sem livros para exibir.</h3>`
+            document.getElementById('resultado-container').innerHTML = `
+                <div class="page-button">
+                    <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnteriorPatch()">Anterior</button>
+                    <button class="ui violet button" disabled onclick="BotaoProximoPatch()">Próximo</button>
+                </div>`;
         } else {
             document.getElementById('erro').innerText = '';
             document.getElementById('resultado-container').innerHTML = `
