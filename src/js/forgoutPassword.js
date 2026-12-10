@@ -105,9 +105,9 @@ async function AtualizarSenha() {
 
 
     
-    const email = document.getElementById('email').value;
+    const email = document.getElementById('email').value.trim().toLowerCase();
     // O PATCH só deve ocorrer depois de encontrar a conta correspondente ao email.
-    fetch('https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users')
+    fetch('https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users')
     .then(response => {
         if (!response.ok) {
             throw new Error('Falha na requisição HTTP.');
@@ -115,14 +115,14 @@ async function AtualizarSenha() {
         return response.json()
     })
     .then(users => {
-        const usuario = users.data.find(user => user.email === email);
+        const usuario = users.find(user => user.email?.trim().toLowerCase() === email);
         if (!usuario) {
             document.getElementById('aviso_email1').innerText = 'Email não encontrado, cadastre-se para criar uma senha.'
             document.getElementById('aviso_email2').innerHTML = `<a href="signup.html">Cadastre-se aqui!</a>`
             return;
         }
-        const comparacaoSenhas = users.data.find(user => user.password === novaSenha);
-        if (comparacaoSenhas) {
+        
+        if (usuario.password === novaSenha) {
             avisoSenha.textContent = 'A nova senha não deve ser igual à senha antiga.'
             return;
         }
@@ -141,7 +141,7 @@ async function AtualizarSenha() {
             body: JSON.stringify(payload)
         }
 
-        fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuario.id)}`, options)
+        fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuario.id)}`, options)
         .then(response => {
             if (!response.ok) {
                 throw new Error('Falha na requisição HTTP.');

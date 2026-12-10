@@ -310,7 +310,7 @@ function FazerRequisicao() {
     
     
 
-    fetch(`https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
+    fetch(`https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users/${encodeURIComponent(usuarioId)}/books?limit=${limit}&page=${page}`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
@@ -320,11 +320,11 @@ function FazerRequisicao() {
         
     )
     .then(data => {
-        if (!Array.isArray(data.data)) {
-            new Error('Formato inesperado na resposta da API.')
+        if (!Array.isArray(data)) {
+            throw new Error('Formato inesperado na resposta da API.')
         }
-
-        const livrosRastreados = data.data.filter(
+        const temProximaPagina = data.length === limit;
+        const livrosRastreados = data.filter(
             livro => String(livro.ownerId) === String(usuarioId)
         );
 
@@ -336,7 +336,7 @@ function FazerRequisicao() {
             document.getElementById('erro').innerText = '';
             document.getElementById('resultado-container').innerHTML = `
             <div class="show-page">Exibindo livros de ${(page -1) * limit} até ${page * limit}</div>
-
+            
             <div class="ui centered grid">
                 ${livrosRastreados.map(livro => 
                     `<div class="four wide computer eight wide mobile column">
@@ -357,7 +357,7 @@ function FazerRequisicao() {
             
             <div class="page-button">
                 <button class="ui violet button" ${page === 1 ? 'disabled' : ''} onclick="BotaoAnterior()">Anterior</button>
-                <button class="ui violet button"  ${page * limit >= data.meta.total ? 'disabled' : ''} onclick="BotaoProximo()">Próximo</button>
+                <button class="ui violet button"  ${!temProximaPagina ? 'disabled' : ''} onclick="BotaoProximo()">Próximo</button>
             </div>`;
     }})
     .catch(error => {

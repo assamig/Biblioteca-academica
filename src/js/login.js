@@ -83,7 +83,7 @@ function FazerLogin() {
     resultado.innerText = '';
 
 
-    fetch('https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users')
+    fetch('https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users')
     .then(response => {
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
@@ -91,10 +91,10 @@ function FazerLogin() {
         return response.json()
     })
     .then(resposta => {
-        const usuarios = resposta.data;
+        const usuarios = resposta;
 
         if (!Array.isArray(usuarios)) {
-            throw new Error('Formato inesperado na resposa da API');
+            throw new Error('Formato inesperado na resposta da API');
         }
 
         

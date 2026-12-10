@@ -1,10 +1,3 @@
-function RandomInt (min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-const numero = RandomInt(1, 1000000)
-
-
-
 function ModalSucessoSignup () {
     const modal = document.querySelector('.modal-signup');
     const modalId = document.getElementById('modal-signup')
@@ -111,57 +104,50 @@ async function AdicionarUsuario() {
             'Content-Type':'application/json'
         },
         body: JSON.stringify({
-            id: `U${numero}`,
             first_name: document.getElementById('first_name').value,
             last_name: document.getElementById('last_name').value,
             email: document.getElementById('email').value,
             password: document.getElementById('password').value,
             password_again: document.getElementById('password_again').value,
-            
+            books: []
         })
 
     }
-    const EmailDigitado = document.getElementById('email').value;
-    const respostaUsers = (await fetch('https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users'))
-        
-        const usuarios = await respostaUsers.json()
-        const listaUser = usuarios.data;
-        const emailExiste = listaUser.some(usuario => usuario.email.trim().toLowerCase() === EmailDigitado.trim().toLowerCase());
+    const usersURL = 'https://6b1aa7509db001fe3a89c06e.mockapi.io/api/v1/biblioteca/users';
+    const emailDigitado = document.getElementById('email').value.trim().toLowerCase();
+
+    const BuscarUsuarios = async () => {
+        const response = await fetch(usersURL);
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        return response.json();
+    };
+
+    try {
+        const usuarios = await BuscarUsuarios();
+        const emailExiste = usuarios.some(usuario =>
+            usuario.email.trim().toLowerCase() === emailDigitado
+        );
+
         if (emailExiste) {
             document.getElementById('aviso_email').innerText = 'Já existe uma conta cadastrada com este email.'
             return;
-        } else {
-            document.getElementById('aviso_email').innerText = '';
         }
 
-
-    fetch('https://mimicry.rest/m/bibliotecaapi-aa7c3c6b/users', options)
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Falha na requisição HTTP.');
-        }
-        return response.json()
-    })
-    .then(data => {
         document.getElementById('aviso_email').innerText = '';
-            ModalSucessoSignup()
-            labels.forEach(elemento => elemento.style.color = 'black');
-            document.getElementById('first_name').value = ''
-            document.getElementById('last_name').value = ''
-            document.getElementById('email').value = ''
-            document.getElementById('password').value = ''
-            document.getElementById('password_again').value = ''
-
-            setTimeout(() => {
-            window.location.href =  "../../index.html";
-            }, 3000)
-        
-    })
-    .catch(error => {console.error('Error', error)
-        if (error) {
-            ModalErroSignup()
+        const response = await fetch(usersURL, options);
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
         }
-    })
-
-
+        ModalSucessoSignup();
+        labels.forEach(elemento => elemento.style.color = 'black');
+        campos.forEach(elemento => elemento.value = '');
+        setTimeout(() => {
+            window.location.href = "../../index.html";
+        }, 3000);
+    } catch (error) {
+        console.error('Erro ao cadastrar usuário:', error);
+        ModalErroSignup();
+    }
 }
